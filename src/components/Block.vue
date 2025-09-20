@@ -1,5 +1,5 @@
 <template>
-  <div class="block" v-if="showBlock">Click here</div>
+  <div class="block" v-if="showBlock" @click="stopTimer">Click here</div>
 </template>
 
 <script>
@@ -13,13 +13,19 @@ export default {
   mounted() {
     setTimeout(() => {
       this.showBlock = true; //update
+      this.startTimer();
     }, this.delay);
   },
-  updated() {
-    console.log("data is updated");
-  },
-  unmounted() {
-    console.log("component is unmounted");
+  methods: {
+    startTimer() {
+      this.timer = setInterval(() => {
+        this.score += 50;
+      }, 50);
+    },
+    stopTimer() {
+      clearInterval(this.timer);
+      console.log(this.score);
+    },
   },
 };
 </script>
